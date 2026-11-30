@@ -106,7 +106,7 @@ module.exports = async (req, res) => {
   const rv = req.query && req.query.route;
   const route = Array.isArray(rv) ? rv.join("/") : (rv || "");
 
-  if (req.method === "GET" && route === "app") {
+  if (req.method === "GET" && (route === "" || route === "app")) {
     if (!SUPABASE_URL || !SUPABASE_KEY) return res.status(503).send("Supabase environment belum dikonfigurasi.");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Content-Security-Policy", ["default-src 'self'", "style-src 'unsafe-inline'", "script-src 'unsafe-inline'", "connect-src 'self' " + SUPABASE_URL + " https://am.noxxyrorr.biz.id", "img-src data:", "base-uri 'none'", "frame-ancestors 'none'", "form-action 'self'"].join("; "));
