@@ -9,8 +9,8 @@ Single-file Vercel API application with Supabase Auth and database-backed roles.
 - Trial defaults: 9,999,999 credits and 10,000 requests.
 - Permanent reseller accounts have unlimited usage and no credit balance.
 - Founder can assign Admin or Reseller; Admin can manage Reseller accounts only.
-- Send Link and Verify Link API client. Requests are restricted to the signed-in user's verified email.
-- Cookie and Magic Link values are passed through transiently and are not written to the database or application logs.
+- Send Link API request is restricted to the signed-in user's verified email.
+- Open Magic Link locally in the user's browser; the dashboard does not receive session credentials or forward the link to the backend.
 
 ## Vercel environment variables
 - SUPABASE_URL
