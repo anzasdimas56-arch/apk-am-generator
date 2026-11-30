@@ -120,7 +120,7 @@ function verifyLink(){
 }
 function applyConfig(){
  const value=document.getElementById("configOrder").value.trim();
- if(!value||value.length>100||/[\\r\\n]/.test(value)){alert("Order ID tidak valid");return;}
+ if(!value||value.length>100||/[\r\n]/.test(value)){alert("Order ID tidak valid");return;}
  document.getElementById("orderId").value=value;
  alert("Order ID diterapkan untuk sesi ini");
 }
