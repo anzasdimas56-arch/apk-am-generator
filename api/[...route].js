@@ -241,6 +241,10 @@ module.exports = async (req, res) => {
     return res.status(200).send(HTML);
   }
 
+  if (req.method === "GET" && route === "health") {
+    return sendJson(res, 200, { success: true, status: "online" });
+  }
+
   if (req.method !== "POST") {
     return sendJson(res, 405, { success: false, message: "Method not allowed." });
   }
@@ -298,10 +302,6 @@ module.exports = async (req, res) => {
         customOrderId
       });
       return sendJson(res, result.upstreamStatus, result);
-    }
-
-    if (req.method === "GET" && route === "health") {
-      return sendJson(res, 200, { success: true, status: "online" });
     }
 
     return sendJson(res, 404, { success: false, message: "Endpoint tidak ditemukan." });
