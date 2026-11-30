@@ -4,7 +4,7 @@ const BASE_URL = "https://am.noxxyrorr.biz.id/api";
 const SITE_URL = "https://am.noxxyrorr.biz.id";
 const DEFAULT_ORDER_ID = "Ikyy-Apis";
 
-const HTML = \`<!doctype html>
+const HTML = `<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -126,7 +126,7 @@ function applyConfig(){
 }
 </script>
 </body>
-</html>\`;
+</html>`;
 
 function sendJson(res, status, data) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
